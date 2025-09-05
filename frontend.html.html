@@ -1,0 +1,191 @@
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Extracurricular Activities Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f9fa;
+    }
+
+    h1 {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    form {
+      width: 50%;
+      margin: 40px auto;
+      padding: 20px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    input[type="text"], select, textarea {
+      width: 100%;
+      margin-bottom: 20px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      box-sizing: border-box;
+    }
+
+    textarea {
+      height: 100px;
+      resize: vertical;
+    }
+
+    button {
+      width: 100%;
+      height: 40px;
+      background-color: #4CAF50;
+      color: #fff;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background-color: #3e8e41;
+    }
+
+    #output {
+      width: 50%;
+      margin: 20px auto;
+      padding: 20px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      display: none; /* hidden until form is submitted */
+    }
+
+    /* Activity specific colors */
+    .sports { background: #d4edda; }   /* light green */
+    .music { background: #d1ecf1; }    /* light blue */
+    .art { background: #f8d7da; }      /* light pink */
+    .other { background: #fff3cd; }    /* light yellow */
+
+    /* Contact section */
+    .contact {
+      width: 50%;
+      margin: 40px auto;
+      padding: 20px;
+      text-align: center;
+      border-top: 2px solid #ccc;
+      font-size: 16px;
+      color: #333;
+    }
+
+    .contact a {
+      color: #007bff;
+      text-decoration: none;
+    }
+
+    .contact a:hover {
+      text-decoration: underline;
+    }
+
+    /* Frontend Languages section */
+    .frontend {
+      width: 50%;
+      margin: 20px auto;
+      padding: 15px;
+      border: 2px dashed #4CAF50;
+      border-radius: 10px;
+      background: #e9f7ef;
+      text-align: center;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Extracurricular Activities Form</h1>
+  <form id="activity-form">
+    <label for="name">Name:</label>
+    <input type="text" id="name" name="name" required>
+
+    <label for="activity">Activity:</label>
+    <select id="activity" name="activity" required>
+      <option value="">Select an activity</option>
+      <option value="sports">Sports</option>
+      <option value="music">Music</option>
+      <option value="art">Art</option>
+      <option value="other">Other</option>
+    </select>
+
+    <label for="description">Description:</label>
+    <textarea id="description" name="description" required></textarea>
+
+    <label for="duration">Duration:</label>
+    <input type="text" id="duration" name="duration" required>
+
+    <button type="submit" id="submit-btn">Submit</button>
+  </form>
+
+  <div id="output"></div>
+
+  <!-- Contact Me Section -->
+  <div class="contact">
+    <p><strong>Contact Me:</strong></p>
+    <p>Agalya R</p>
+    <p>Email: <a href="mailto:24bsit204bsit204agalyar@skacas.ac.in">24bsit204bsit204agalyar@skacas.ac.in</a></p>
+  </div>
+
+  <!-- Frontend Languages Section -->
+  <div class="frontend">
+    <p><strong>Frontend Languages Used:</strong></p>
+    <p>✅ HTML – Structure of the form</p>
+    <p>✅ CSS – Styling and Layout</p>
+    <p>✅ JavaScript – Validation and Interactivity</p>
+  </div>
+
+  <script>
+    const form = document.getElementById('activity-form');
+    const outputDiv = document.getElementById('output');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value.trim();
+      const activity = document.getElementById('activity').value;
+      const description = document.getElementById('description').value.trim();
+      const duration = document.getElementById('duration').value.trim();
+
+      if (!name || !activity || !description || !duration) {
+        alert("Please fill in all fields.");
+        return;
+      }
+
+      const output = `
+        <h2>Activity Details</h2>
+        <p><strong>Name:</strong> ${name}</p>
+        <p><strong>Activity:</strong> ${activity}</p>
+        <p><strong>Description:</strong> ${description}</p>
+        <p><strong>Duration:</strong> ${duration}</p>
+      `;
+
+      // Reset old classes
+      outputDiv.className = "";
+      outputDiv.classList.add(activity);
+
+      outputDiv.innerHTML = output;
+      outputDiv.style.display = "block";
+
+      form.reset(); // clear form
+    });
+  </script>
+</body>
+</html>
+
+
